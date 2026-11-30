@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAYAD | INFINITE EXPERIENCE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap');
+
+:root{
+--red:#ff174d;
+--pink:#ff6487;
+--black:#070508;
+--glass:rgba(25,10,18,.85);
+--border:rgba(255,50,100,.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--black);
+color:white;
+font-family:Cairo,sans-serif;
+overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+
+#universe{
+position:fixed;inset:0;z-index:-3;
+pointer-events:none;
+}
+
+.glow{
+position:fixed;
+width:450px;height:450px;
+border-radius:50%;
+background:#ff174d;
+filter:blur(140px);
+opacity:.12;
+z-index:-2;
+animation:glowMove 12s infinite alternate;
+pointer-events:none;
+}
+.glow.one{top:-200px;right:-150px}
+.glow.two{bottom:-200px;left:-150px;animation-delay:4s}
+
+@keyframes glowMove{
+to{transform:translate(100px,120px) scale(1.3)}
+}
+@keyframes zoomIn{
+from{opacity:0;transform:scale(.7)}
+to{opacity:1;transform:scale(1)}
+}
+@keyframes titlePulse{
+50%{text-shadow:0 0 40px var(--red),0 0 100px var(--red)}
+}
+@keyframes lineGrow{to{width:240px}}
+
+#intro{
+position:fixed;
+inset:0;
+z-index:1000;
+display:grid;
+place-items:center;
+background:radial-gradient(circle,#260815,#070508 70%);
+transition:1s;
+padding:20px;
+}
+
+.intro-box{
+width:100%;
+max-width:450px;
+text-align:center;
+padding:30px 20px;
+animation:zoomIn 1.5s;
+}
+
+.intro-title{
+font:clamp(55px,13vw,110px) "Playfair Display",serif;
+color:white;
+letter-spacing:8px;
+text-shadow:0 0 20px var(--red),0 0 65px var(--red);
+animation:titlePulse 2.5s infinite;
+}
+
+.intro-sub{
+letter-spacing:4px;
+color:#ff829c;
+font-size:12px;
+}
+
+.intro-line{
+width:0;height:2px;
+background:var(--red);
+margin:25px auto;
+animation:lineGrow 2s forwards;
+}
+
+.password-input{
+width:100%;
+max-width:280px;
+padding:15px;
+border-radius:30px;
+border:1px solid #ff426e;
+background:#160811;
+color:white;
+text-align:center;
+outline:none;
+margin:15px 0;
+font:inherit;
+}
+
+.password-input:focus{
+box-shadow:0 0 20px #ff174d66;
+}
+
+#passwordError{color:#ff6487;margin-top:12px}
+
+.btn{
+display:inline-block;
+border:1px solid #ff426e;
+padding:13px 27px;
+border-radius:40px;
+color:white;
+background:linear-gradient(110deg,#8b0029,#ff174d);
+box-shadow:0 0 22px #ff174d44;
+transition:.35s;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.04);
+box-shadow:0 0 40px #ff174d99;
+}
+
+header{
+position:fixed;
+top:0;left:0;right:0;
+z-index:30;
+padding:14px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(8,5,8,.85);
+backdrop-filter:blur(16px);
+border-bottom:1px solid #ff174d30;
+}
+
+.brand{
+font:28px "Playfair Display";
+color:var(--red);
+letter-spacing:3px;
+}
+
+nav{display:flex;gap:18px}
+nav a{font-size:13px;color:#ddd;transition:.3s}
+nav a:hover{color:var(--pink)}
+
+.menu{
+display:none;
+background:none;
+color:white;
+border:1px solid #82213c;
+padding:7px 12px;
+border-radius:8px;
+}
+
+.hero{
+min-height:100vh;
+display:grid;
+place-items:center;
+text-align:center;
+padding:110px 20px 60px;
+}
+
+.hero-content{max-width:900px}
+.kicker{color:var(--pink);letter-spacing:5px;font-size:12px}
+
+.hero h1{
+font:clamp(65px,15vw,145px) "Playfair Display",serif;
+margin:15px 0;
+text-shadow:0 0 30px #ff174d99;
+}
+
+.hero h1 span{color:var(--red)}
+
+.typing{
+font-size:18px;
+color:#ffc0d0;
+min-height:40px;
+}
+
+.hero-desc{
+max-width:650px;
+color:#cbbcc4;
+line-height:2.2;
+margin:20px auto 30px;
+}
+
+.orb{
+width:125px;height:125px;
+margin:25px auto;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:radial-gradient(circle at 35% 30%,#ffb2c4,#ff174d 40%,#4b0019 80%);
+box-shadow:0 0 35px #ff174d,0 0 100px #ff174d66;
+animation:orbFloat 4s ease-in-out infinite;
+}
+
+.orb span{font-size:65px}
+@keyframes orbFloat{
+50%{transform:translateY(-18px) rotate(10deg)}
+}
+
+.section{
+padding:105px 6%;
+max-width:1250px;
+margin:auto;
+}
+
+.heading{text-align:center;margin-bottom:48px}
+.heading small{letter-spacing:4px;color:var(--pink)}
+.heading h2{font-size:clamp(30px,6vw,49px);margin:10px 0}
+.heading p{color:#b9aab2}
+
+.glass{
+background:var(--glass);
+border:1px solid var(--border);
+border-radius:24px;
+padding:30px;
+box-shadow:0 20px 70px #0007;
+backdrop-filter:blur(12px);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:linear-gradient(145deg,#25101b,#100b10);
+border:1px solid #682139;
+border-radius:20px;
+padding:25px;
+transition:.3s;
+}
+
+.card:hover{
+border-color:var(--pink);
+box-shadow:0 15px 45px #ff174d2c;
+transform:translateY(-5px);
+}
+
+.card .symbol{font-size:35px;color:var(--red)}
+.card h3{margin:12px 0}
+.card p{color:#c8b7c0;line-height:2.2;font-size:14px}
+.card .btn{margin-top:15px}
+
+.counter{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:25px;
+}
+
+.time{
+text-align:center;
+padding:22px 10px;
+background:#0a080a;
+border:1px solid #642038;
+border-radius:15px;
+}
+
+.time strong{
+display:block;
+font-size:clamp(27px,5vw,45px);
+color:var(--pink);
+}
+
+.time span{font-size:13px;color:#bcaeb5}
+
+.timeline{max-width:750px;margin:auto;position:relative}
+
+.timeline:before{
+content:"";
+position:absolute;
+right:19px;top:0;bottom:0;
+width:2px;
+background:linear-gradient(transparent,var(--red),transparent);
+}
+
+.event{position:relative;padding:0 60px 35px 0}
+.event:before{
+content:"";
+position:absolute;
+right:10px;top:8px;
+width:20px;height:20px;
+border-radius:50%;
+background:var(--red);
+box-shadow:0 0 20px var(--red);
+}
+
+.event h3{color:#ff8aa6;margin-bottom:8px}
+.event p{color:#c8b7c0;line-height:2.2}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.photo{
+min-height:210px;
+border-radius:18px;
+overflow:hidden;
+background:linear-gradient(140deg,#32101e,#120a10);
+border:1px solid #69213a;
+}
+
+.photo img{
+width:100%;
+height:280px;
+object-fit:cover;
+display:block;
+cursor:pointer;
+transition:.6s;
+}
+
+.photo:hover img{transform:scale(1.1)}
+
+.upload{text-align:center;margin-bottom:25px}
+input[type=file]{display:none}
+
+.book{
+max-width:680px;
+min-height:280px;
+margin:auto;
+padding:38px;
+border:1px solid #a62b50;
+border-radius:15px;
+background:linear-gradient(135deg,#31101d,#100910);
+box-shadow:0 20px 70px #0009;
+text-align:center;
+display:grid;
+place-content:center;
+}
+
+.book h3{color:#ff7998;font-size:27px;margin-bottom:20px}
+.book p{line-height:2.3;color:#f1dfe5}
+.book-controls{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+margin-top:20px;
+}
+
+.answers{
+display:grid;
+gap:12px;
+max-width:550px;
+margin:20px auto;
+}
+
+.answer{
+border:1px solid #70223e;
+border-radius:12px;
+background:#150c12;
+color:white;
+padding:14px;
+transition:.3s;
+}
+
+.answer:hover{background:#441124;transform:scale(1.02)}
+.answer:disabled{opacity:.6}
+
+#result{
+color:#ff9ab0;
+min-height:30px;
+text-align:center;
+}
+
+.final{
+min-height:80vh;
+display:grid;
+place-items:center;
+text-align:center;
+background:radial-gradient(ellipse,#5d0b2a55,transparent 70%);
+padding:80px 20px;
+}
+
+.final h2{
+font:clamp(42px,10vw,90px) "Playfair Display";
+color:var(--red);
+text-shadow:0 0 30px #ff174d;
+}
+
+.final p{
+max-width:600px;
+line-height:2.2;
+color:#d8c4cd;
+margin:20px auto;
+}
+
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid #431526;
+color:#856d78;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.show{opacity:1;transform:translateY(0)}
+
+.heart{
+position:fixed;
+z-index:10;
+pointer-events:none;
+color:#ff3c6a;
+animation:heartUp 4s linear forwards;
+}
+
+@keyframes heartUp{
+0%{transform:translateY(0) scale(.5);opacity:0}
+15%{opacity:1}
+100%{transform:translateY(-110vh) scale(1.5) rotate(250deg);opacity:0}
+}
+
+.modal{
+position:fixed;
+inset:0;
+z-index:90;
+background:#000e;
+display:grid;
+place-items:center;
+padding:20px;
+}
+
+.modal-box{
+max-width:550px;
+width:100%;
+max-height:85vh;
+overflow-y:auto;
+padding:35px;
+text-align:center;
+background:#1b0c15;
+border:1px solid var(--red);
+border-radius:25px;
+animation:zoomIn .5s;
+}
+
+.modal-box p{
+line-height:2.5;
+margin:20px 0;
+color:#e6d5dd;
+white-space:pre-line;
+}
+
+#imageModal img{
+max-width:95%;
+max-height:85vh;
+border-radius:15px;
+object-fit:contain;
+}
+
+@media(max-width:800px){
+nav{
+display:none;
+position:absolute;
+top:60px;right:0;left:0;
+background:#100810;
+padding:25px;
+flex-direction:column;
+text-align:center;
+}
+nav.open{display:flex}
+.menu{display:block}
+.grid{grid-template-columns:1fr}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.counter{grid-template-columns:repeat(2,1fr)}
+.section{padding:75px 5%}
+}
+
+@media(max-width:420px){
+.gallery{grid-template-columns:1fr}
+.glass{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="universe"></canvas>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- PASSWORD -->
+
+<div id="intro">
+<div class="intro-box">
+<div class="intro-sub">WELCOME TO YOUR UNIVERSE</div>
+<div class="intro-title">ZAYAD</div>
+<div class="intro-line"></div>
+<h3 style="color:#ff829c">أدخل كلمة المرور ❤️</h3>
+<input type="password" id="sitePassword" class="password-input" placeholder="Enter Password..." autocomplete="off">
+<br>
+<button class="btn" onclick="checkPassword()">ENTER THE WORLD ✦</button>
+<p id="passwordError"></p>
+</div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+<div class="brand">ZAYAD.</div>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#counter">العداد</a>
+<a href="#story">الحكاية</a>
+<a href="#gallerySection">الصور</a>
+<a href="#messages">الرسائل</a>
+<a href="#bookSection">الكتاب</a>
+<a href="#quiz">الاختبار</a>
+<a href="#final">المفاجأة</a>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="kicker">AN INFINITE LITTLE WORLD</div>
+<div class="orb"><span>♥</span></div>
+<h1>HEY, <span>ZIYAD</span></h1>
+<div class="typing" id="typing"></div>
+<p class="hero-desc">
+هنا عالم مختلف، كل تفصيلة فيه معمولة علشان تبقى ذكرى جميلة.
+خد وقتك واكتشف كل جزء من الرحلة.
+</p>
+<a href="#counter" class="btn">START THE JOURNEY ↓</a>
+</div>
+</section>
+
+<!-- COUNTER -->
+
+<section class="section reveal" id="counter">
+<div class="heading">
+<small>TIME IS A STORY</small>
+<h2>كل لحظة ليها حكاية</h2>
+<p>من يوم 19 يونيو 2026</p>
+</div>
+<div class="glass">
+<div class="counter">
+<div class="time"><strong id="days">0</strong><span>يوم</span></div>
+<div class="time"><strong id="hours">00</strong><span>ساعة</span></div>
+<div class="time"><strong id="minutes">00</strong><span>دقيقة</span></div>
+<div class="time"><strong id="seconds">00</strong><span>ثانية</span></div>
+</div>
+</div>
+</section>
+
+<!-- STORY -->
+
+<section class="section reveal" id="story">
+<div class="heading">
+<small>THE STORY</small>
+<h2>حكاية من فصول</h2>
+<p>ثلاث محطات، وكل محطة ليها معنى</p>
+</div>
+<div class="timeline">
+<div class="event">
+<h3>01 — البداية</h3>
+<p>أجمل وأعظم صدفة في حياتي، فرقت معايا في كل حاجة وخلّت وجودك بداية لأغلى حكاية.</p>
+</div>
+<div class="event">
+<h3>02 — التفاصيل</h3>
+<p>ما أقدرش أنسى المواقف اللي بتخفف عني وتطمني فيها. وجودك جنبي بلاقي معاك أماني الحقيقي 🥹 ❤️</p>
+</div>
+<div class="event">
+<h3>03 — القادم</h3>
+<p>اللي جاي حياة مليانة خير وفرحة بإذن الله 🫶 💗 وأنا مطمنة طول ما إنت جنبي، لسه في أيام حلوة كتير مستنيانا سوا.</p>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="section reveal" id="gallerySection">
+<div class="heading">
+<small>MEMORY ARCHIVE</small>
+<h2>معرض الذكريات</h2>
+<p>كل صورة بتحكي حكاية ❤️</p>
+</div>
+
+<div class="upload">
+<label for="photos" class="btn">＋ إضافة صور</label>
+<input type="file" id="photos" accept="image/*" multiple>
+</div>
+
+<div class="gallery" id="gallery">
+
+<div class="photo">
+<img src="images/IMG-20261127-WA0056.jpg" alt="ذكرى 1" onclick="openPhoto(this.src)">
+</div>
+
+<div class="photo">
+<img src="images/IMG-20261030-WA0045.jpg" alt="ذكرى 2" onclick="openPhoto(this.src)">
+</div>
+
+<div class="photo">
+<img src="images/IMG-20261127-WA0055.jpg" alt="ذكرى 3" onclick="openPhoto(this.src)">
+</div>
+
+</div>
+</section>
+
+<!-- MESSAGES -->
+
+<section class="section reveal" id="messages">
+<div class="heading">
+<small>SECRET MESSAGES</small>
+<h2>رسائل من القلب</h2>
+<p>افتح كل صندوق واكتشف الرسالة</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="symbol">♡</div>
+<h3>أول حاجة بتطمن قلبي في وجودك 🫂 ❤️</h3>
+<p>في وجودك بحس إن الدنيا أهدى وأجمل.</p>
+<button class="btn" onclick="message(this,'إني بلاقي فيك السند والأمان اللي بيخفف عني أي تعب أو ضغط 🥹 ❤️ وجودك فرق في حياتي كتير 🫶 💗')">افتح الرسالة</button>
+</div>
+<div class="card">
+<div class="symbol">✦</div>
+<h3>واللي بيخليني أتمسك بيك أكتر كل يوم ❤️</h3>
+<p>إنت مش مجرد شخص عادي في حياتي.</p>
+<button class="btn" onclick="message(this,'إنك مش مجرد حد في حياتي، إنت أبويا وأخويا وابني 🥹 ❤️ وصاحبي اللي بعرف أشاركه وأنا مرتاحة بوجوده معايا 🌚 ❤️ واللي مخليني حابة الحياة ومتحمسة للي جاي 💫')">افتح الرسالة</button>
+</div>
+<div class="card">
+<div class="symbol">∞</div>
+<h3>واللي مخليني متحمسة للي جاي 💫</h3>
+<p>أجمل حكاياتنا لسه مستنيانا.</p>
+<button class="btn" onclick="message(this,'إن لسه قدامنا أيام حلوة كتير هنعيشها سوا 🥹 ❤️ وهفضل أطلب من ربنا نبقى أزواج صالحة لبعض، وربنا يكتب لنا دايمًا كل الخير ويرزقنا ذرية صالحة، قول آمين 🌝 ❤️')">افتح الرسالة</button>
+</div>
+</div>
+</section>
+
+<!-- MEMORIES -->
+
+<section class="section reveal" id="memories">
+<div class="heading">
+<small>OUR BEAUTIFUL STORY</small>
+<h2>حكايتنا وأمنياتنا ❤️</h2>
+</div>
+<div class="grid">
+<div class="card"><div class="symbol">♡</div><h3>البداية | 6/19</h3><p>قبل ما أعرفك كنت حاسة نفسي وحيدة، وكان عندي يقين إن ربنا هيعوضني، وسبحان الله عوضه طلع حلو أوي 🥹 🫂 ❤️</p></div>
+<div class="card"><div class="symbol">✧</div><h3>يوم مش هنساه | 11/24</h3><p>يوم ما قفلت تليفوني وجيتلي تحت السكن وقعدت تدور عليا، الموقف ده عمره ما هيتنسي من قلبي 🥹 💞</p></div>
+<div class="card"><div class="symbol">♡</div><h3>سندي وأماني</h3><p>ولما تعبت وأخدتني المستشفى، المواقف دي بتفرحني أوي وبتأكدلي إنك سندي بجد 🥹 💞</p></div>
+<div class="card"><div class="symbol">∞</div><h3>حلمي معاك</h3><p>حقيقي بحلم باليوم اللي هكون فيه في حلالك وجنبك في كل لحظة في حياتك 👩‍❤️‍👨 ❤️</p></div>
+<div class="card"><div class="symbol">✦</div><h3>وعد للمستقبل</h3><p>بوعدك لما ربنا يشاء وأكون مراتك، إني هعملك كل اللي أقدر عليه علشان أحمي بيتنا وأحافظ على سعادتنا 🥹 ❤️</p></div>
+<div class="card"><div class="symbol">👨‍👩‍👧‍👦</div><h3>عيلتنا اللي بنحلم بيها</h3><p>وأكون أم صالحة لعيالنا بإذن الله، ونبني بيت مليان حب وراحة ورضا من ربنا 👩‍🍼 🥹 ❤️</p></div>
+</div>
+</section>
+
+<!-- BOOK -->
+
+<section class="section reveal" id="bookSection">
+<div class="heading">
+<small>OUR LITTLE BOOK</small>
+<h2>كتاب ذكرياتنا 📖</h2>
+<p>كل صفحة فيها حكاية مختلفة</p>
+</div>
+<div class="book" id="book">
+<div style="font-size:40px;margin-bottom:15px">♡</div>
+<h3 id="bookTitle">إلى زياد ❤️</h3>
+<p id="bookText">بعض الذكريات تستحق كتابًا خاصًا بها، وهذه أول صفحة في كتابك.</p>
+<div style="margin-top:20px;color:#ff8aa6"><span id="page">1 / 5</span></div>
+</div>
+<div class="book-controls">
+<button class="btn" onclick="flip(-1)">السابق ←</button>
+<button class="btn" onclick="flip(1)">التالي →</button>
+</div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="section reveal" id="quiz">
+<div class="heading">
+<small>A LITTLE GAME</small>
+<h2>اختبار المفاجآت</h2>
+<p>جاوب على الأسئلة واكتشف الرسالة الأخيرة</p>
+</div>
+<div class="glass" style="text-align:center">
+<h3 id="question">إيه أهم حاجة في أي يوم جميل؟</h3>
+<div class="answers" id="answers"></div>
+<div id="result"></div>
+<button class="btn hidden" id="next" onclick="nextQuiz()">التالي</button>
+</div>
+</section>
+
+<!-- MUSIC -->
+
+<section class="section reveal" id="music">
+<div class="heading">
+<small>YOUR SOUNDTRACK</small>
+<h2>موسيقى الذكريات 🎵</h2>
+<p>اختار ملفًا صوتيًا من جهازك</p>
+</div>
+<div class="glass" style="text-align:center">
+<label class="btn" for="musicFile">♫ اختار الموسيقى</label>
+<input type="file" id="musicFile" accept="audio/*">
+<p id="musicName" style="margin:20px;color:#e8cbd6">لم يتم اختيار ملف</p>
+<audio id="player" controls style="width:100%;display:none"></audio>
+</div>
+</section>
+
+<!-- DREAMS -->
+
+<section class="section reveal" id="dreams">
+<div class="heading">
+<small>FUTURE DREAMS</small>
+<h2>أمنيات للمستقبل</h2>
+</div>
+<div class="grid">
+<div class="card"><div class="symbol">✧</div><h3>النجاح 💪</h3><p>مستنية أشوفك المركز الأول في البطولة الجاية 💪 🔥 وأنا واثقة فيك وعارفة إنك قدها. واتأكد إني في ظهرك وهبقى جنبك على طول. ونحتفل بنجاحك سوا 😉 💗</p></div>
+<div class="card"><div class="symbol">♡</div><h3>الطمأنينة</h3><p>أنا بحبك 🌚 ❤️ اطمن هافضل جنبك بإذن الله. وبدعي ربنا يطمن قلبك ويسعدك على طول، ويبعد عنك أي تعب أو زعل يا رب 🥺 💕</p></div>
+<div class="card"><div class="symbol">∞</div><h3>الأحلام</h3><p>طول ما إحنا سوا بإذن الله هنوصل لكل أحلامنا 🤛 ❤️ 🤜</p></div>
+</div>
+</section>
+
+<!-- FINAL -->
+
+<section class="final" id="final">
+<div>
+<div class="orb"><span>♥</span></div>
+<small style="letter-spacing:5px;color:#ff9ab0">THE LAST CHAPTER</small>
+<h2>INFINITE</h2>
+<p>وصلنا لآخر صفحة في الرحلة، لكن دايمًا فيه بداية جديدة. خلي كل يوم يحمل ذكرى تستحق الاحتفاظ بيها.</p>
+<button class="btn" onclick="finalSurprise()">افتح المفاجأة الأخيرة ✦</button>
+</div>
+</section>
+
+</main>
+
+<footer>DESIGNED FOR ZAYAD · INFINITE EXPERIENCE ❤️</footer>
+
+<!-- FINAL MESSAGE -->
+
+<div class="modal hidden" id="modal">
+<div class="modal-box">
+<div style="font-size:55px;color:#ff426e">♥</div>
+<h2 style="color:#ff7998">إلى زياد ❤️</h2>
+<p>
+لو هقولك سر صغير في آخر الكلام ده 🫣
+
+فهو إن وجودك في حياتي حاجة أساسية بتفرق في يومي وفي نفسي وبتريح قلبي 💘
+
+إنت الحاجة الحلوة اللي في حياتي، تعرف لما بفكر فيك وبتيجي في بالي ببتسم من غير سبب، ولما بحتاج أتكلم بلاقي نفسي بجري عليك زي الطفل التايه اللي محتاج يطمن وبيلاقي الأمان فيك 🥹
+
+تعرف إن قلبي مبيعرفش يروح لغيرك، مهما الدنيا لفت بينا هفضل شايفاك أصل كل حاجة حلوة 🌚 ❤️
+</p>
+<button class="btn" onclick="closeModal()">إغلاق</button>
+</div>
+</div>
+
+<!-- IMAGE VIEWER -->
+
+<div class="modal hidden" id="imageModal" onclick="this.classList.add('hidden')">
+<img id="largeImage" alt="صورة">
+</div>
+
+<script>
+
+// PASSWORD
+
+const SITE_PASSWORD = "HABIB ROKA";
+
+function checkPassword(){
+const input = document.getElementById("sitePassword");
+const error = document.getElementById("passwordError");
+
+if(input.value === SITE_PASSWORD){
+error.textContent = "";
+enterSite();
+}else{
+error.textContent = "كلمة المرور غير صحيحة ❤️";
+input.value = "";
+input.focus();
+}
+}
+
+document.getElementById("sitePassword").addEventListener("keydown",function(e){
+if(e.key === "Enter") checkPassword();
+});
+
+// INTRO
+
+let heartsStarted = false;
+
+function enterSite(){
+const intro = document.getElementById("intro");
+intro.style.opacity = "0";
+setTimeout(()=>intro.remove(),1000);
+if(!heartsStarted) hearts();
+}
+
+// TYPEWRITER
+
+const phrases = [
+"A WORLD FULL OF MEMORIES",
+"A SPECIAL LITTLE PLACE",
+"MADE OF BEAUTIFUL MOMENTS"
+];
+
+let phraseIndex = 0;
+let charIndex = 0;
+
+function type(){
+const el = document.getElementById("typing");
+if(!el)return;
+
+const word = phrases[phraseIndex];
+el.textContent = word.slice(0,charIndex++);
+
+if(charIndex > word.length){
+setTimeout(()=>{
+charIndex = 0;
+phraseIndex = (phraseIndex+1)%phrases.length;
+type();
+},1500);
+}else{
+setTimeout(type,65);
+}
+}
+type();
+
+// COUNTER
+
+const START_DATE = "2026-06-19T00:50:00";
+
+function updateCounter(){
+const start = new Date(START_DATE).getTime();
+const now = Date.now();
+let diff = Math.max(0,now-start);
+
+const days = Math.floor(diff/86400000);
+diff %= 86400000;
+
+const hours = Math.floor(diff/3600000);
+diff %= 3600000;
+
+const minutes = Math.floor(diff/60000);
+const seconds = Math.floor((diff%60000)/1000);
+
+document.getElementById("days").textContent = days;
+document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+
+updateCounter();
+setInterval(updateCounter,1000);
+
+// HEARTS
+
+function hearts(){
+if(heartsStarted)return;
+heartsStarted = true;
+
+setInterval(()=>{
+const el = document.createElement("div");
+el.className = "heart";
+el.textContent = Math.random()>.5 ? "♥" : "✦";
+el.style.left = Math.random()*100+"vw";
+el.style.bottom = "-30px";
+el.style.fontSize = (12+Math.random()*25)+"px";
+el.style.animationDuration = (3+Math.random()*4)+"s";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),7500);
+},700);
+}
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+observer.observe(el);
+});
+
+// MESSAGES
+
+function message(btn,text){
+btn.textContent = "تم فتح الرسالة ♥";
+btn.disabled = true;
+
+const p = document.createElement("p");
+p.textContent = text;
+p.style.cssText = "margin-top:18px;color:#ff9ab0;line-height:2.5";
+btn.parentElement.appendChild(p);
+
+p.animate([
+{opacity:0,transform:"translateY(15px)"},
+{opacity:1,transform:"translateY(0)"}
+],{duration:700});
+}
+
+// PHOTO VIEWER
+
+function openPhoto(src){
+document.getElementById("largeImage").src = src;
+document.getElementById("imageModal").classList.remove("hidden");
+}
+
+// PHOTO GALLERY UPLOAD
+
+document.getElementById("photos").addEventListener("change",function(){
+[...this.files].forEach(file=>{
+if(!file.type.startsWith("image/"))return;
+
+const reader = new FileReader();
+
+reader.onload = e=>{
+const box = document.createElement("div");
+box.className = "photo";
+
+const img = document.createElement("img");
+img.src = e.target.result;
+img.alt = "ذكرى";
+img.onclick = ()=>openPhoto(img.src);
+
+box.appendChild(img);
+document.getElementById("gallery").appendChild(box);
+};
+
+reader.readAsDataURL(file);
+});
+
+this.value = "";
+});
+
+// BOOK
+
+const bookPages = [
+["إلى زياد ♥","بعض الذكريات تستحق كتابًا خاصًا بها، وهذه أول صفحة في كتابك."],
+["البداية","كل حكاية عظيمة بدأت بخطوة صغيرة."],
+["اللحظات","احتفظ باللحظات الجميلة، فهي كنز لا يتكرر."],
+["الأحلام","لا تتوقف عن الحلم، ولا تتوقف عن المحاولة."],
+["المستقبل","كل يوم جديد فرصة تكتب فيها فصلًا أجمل."],
+];
+
+let pageIndex = 0;
+
+function flip(dir){
+pageIndex = (pageIndex+dir+bookPages.length)%bookPages.length;
+
+const book = document.getElementById("book");
+
+book.animate([
+{transform:"rotateY(0deg)",opacity:1},
+{transform:"rotateY(90deg)",opacity:.2},
+{transform:"rotateY(0deg)",opacity:1}
+],{duration:650});
+
+setTimeout(()=>{
+document.getElementById("bookTitle").textContent = bookPages[pageIndex][0];
+document.getElementById("bookText").textContent = bookPages[pageIndex][1];
+document.getElementById("page").textContent = (pageIndex+1)+" / "+bookPages.length;
+},300);
+}
+
+// QUIZ
+
+const qs = [
+{
+q:"إيه أهم حاجة في أي يوم جميل؟",
+a:["راحة البال","النجاح","الذكريات"],
+r:"كلها حاجات تستحق إنك تسعى ليها ❤️"
+},
+{
+q:"لو عندك فرصة تتعلم حاجة جديدة؟",
+a:["البرمجة","التصميم","لغة جديدة"],
+r:"التعلم دايمًا استثمار جميل في نفسك ❤️"
+},
+{
+q:"رسالة لنفسك في المستقبل؟",
+a:["أنا هقدر","لسه البداية","الأفضل جاي"],
+r:"خلي الجملة دي قدامك: الأفضل لسه جاي ❤️"
+}
+];
+
+let qi = 0;
+
+function showQuiz(){
+const q = qs[qi];
+
+document.getElementById("question").textContent = q.q;
+document.getElementById("result").textContent = "";
+
+const box = document.getElementById("answers");
+box.innerHTML = "";
+
+document.getElementById("next").classList.add("hidden");
+
+q.a.forEach(a=>{
+const b = document.createElement("button");
+b.className = "answer";
+b.textContent = a;
+
+b.onclick = ()=>{
+document.getElementById("result").textContent = q.r;
+[...box.children].forEach(x=>x.disabled=true);
+document.getElementById("next").classList.remove("hidden");
+};
+
+box.appendChild(b);
+});
+
+document.getElementById("next").textContent =
+qi === qs.length-1 ? "إعادة اللعبة" : "التالي";
+}
+
+function nextQuiz(){
+qi = (qi+1)%qs.length;
+showQuiz();
+}
+
+showQuiz();
+
+// AUDIO
+
+document.getElementById("musicFile").addEventListener("change",function(){
+const file = this.files[0];
+if(!file)return;
+
+const player = document.getElementById("player");
+
+if(player.src){
+URL.revokeObjectURL(player.src);
+}
+
+player.src = URL.createObjectURL(file);
+player.style.display = "block";
+document.getElementById("musicName").textContent = file.name;
+});
+
+// FINAL SURPRISE
+
+function finalSurprise(){
+document.getElementById("modal").classList.remove("hidden");
+
+for(let i=0;i<55;i++){
+setTimeout(()=>{
+const h = document.createElement("div");
+h.className = "heart";
+h.textContent = Math.random()>.5 ? "♥" : "✦";
+h.style.left = Math.random()*100+"vw";
+h.style.bottom = Math.random()*30+"vh";
+h.style.fontSize = (18+Math.random()*30)+"px";
+h.style.animationDuration = "3s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),3500);
+},i*35);
+}
+}
+
+function closeModal(){
+document.getElementById("modal").classList.add("hidden");
+}
+
+// STAR FIELD
+
+const canvas = document.getElementById("universe");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resize(){
+const ratio = Math.min(devicePixelRatio||1,2);
+canvas.width = innerWidth*ratio;
+canvas.height = innerHeight*ratio;
+ctx.setTransform(ratio,0,0,ratio,0,0);
+
+stars = Array.from({length:130},()=>({
+x:Math.random()*innerWidth,
+y:Math.random()*innerHeight,
+r:Math.random()*1.5+.3,
+a:Math.random(),
+s:Math.random()*.012+.002
+}));
+}
+
+function animate(){
+ctx.clearRect(0,0,innerWidth,innerHeight);
+
+stars.forEach(star=>{
+star.a += star.s;
+const opacity = .25+Math.abs(Math.sin(star.a))*.65;
+
+ctx.beginPath();
+ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+ctx.fillStyle = `rgba(255,150,180,${opacity})`;
+ctx.fill();
+});
+
+requestAnimationFrame(animate);
+}
+
+addEventListener("resize",resize);
+resize();
+animate();
+
+</script>
+
+</body>
+</html>
